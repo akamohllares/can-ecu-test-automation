@@ -1,0 +1,45 @@
+{
+  "_comment": "Simplified DBC-style network description. Intel (little-endian) byte order. Fictional example network.",
+  "messages": [
+    {
+      "name": "VEHICLE_STATUS",
+      "id": "0x101",
+      "sender": "PCM",
+      "dlc": 8,
+      "cycle_ms": 50,
+      "signals": [
+        {"name": "VehicleSpeed", "start_bit": 0,  "length": 16, "factor": 0.01, "offset": 0, "min": 0, "max": 300, "unit": "km/h"},
+        {"name": "EngineRPM",    "start_bit": 16, "length": 16, "factor": 0.25, "offset": 0, "min": 0, "max": 8000, "unit": "rpm"},
+        {"name": "GearPosition", "start_bit": 32, "length": 3,  "factor": 1,    "offset": 0, "min": 0, "max": 4, "unit": "",
+         "values": {"0": "P", "1": "R", "2": "N", "3": "D", "4": "S"}},
+        {"name": "AliveCounter", "start_bit": 56, "length": 4,  "factor": 1,    "offset": 0, "min": 0, "max": 15, "unit": ""}
+      ]
+    },
+    {
+      "name": "DOOR_COMMAND",
+      "id": "0x210",
+      "sender": "TESTER",
+      "dlc": 2,
+      "cycle_ms": 0,
+      "signals": [
+        {"name": "LockRequest", "start_bit": 0, "length": 2, "factor": 1, "offset": 0, "min": 0, "max": 2, "unit": "",
+         "values": {"0": "NONE", "1": "LOCK", "2": "UNLOCK"}}
+      ]
+    },
+    {
+      "name": "BCM_STATUS",
+      "id": "0x320",
+      "sender": "BCM",
+      "dlc": 8,
+      "cycle_ms": 100,
+      "signals": [
+        {"name": "DoorsLocked",        "start_bit": 0, "length": 1, "factor": 1, "offset": 0, "min": 0, "max": 1, "unit": ""},
+        {"name": "AutoLockActive",     "start_bit": 1, "length": 1, "factor": 1, "offset": 0, "min": 0, "max": 1, "unit": ""},
+        {"name": "DTC_SpeedTimeout",   "start_bit": 8, "length": 1, "factor": 1, "offset": 0, "min": 0, "max": 1, "unit": ""},
+        {"name": "DTC_SpeedImplausible","start_bit": 9, "length": 1, "factor": 1, "offset": 0, "min": 0, "max": 1, "unit": ""},
+        {"name": "DTC_AliveCounter",   "start_bit": 10, "length": 1, "factor": 1, "offset": 0, "min": 0, "max": 1, "unit": ""},
+        {"name": "BcmAliveCounter",    "start_bit": 56, "length": 4, "factor": 1, "offset": 0, "min": 0, "max": 15, "unit": ""}
+      ]
+    }
+  ]
+}
